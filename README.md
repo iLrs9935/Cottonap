@@ -1,4 +1,4 @@
-# Cottonap · 棉眠 0.8.0
+# Cottonap · 棉眠 0.8.1
 
 **欢迎回家，棉棉已经等你很久了。**
 
@@ -28,6 +28,8 @@ Cottonap is a portable Windows x64 launcher for modded Minecraft Java Edition. [
 棉眠不提供纯原版游戏下载。新建实例和导入整合包需要模组加载器。首次启动模组实例会准备所需的 Minecraft 基础文件、加载器和运行库。已安装的本地原版实例可以继续启动。
 
 ## 角色外观
+
+0.8.1 兼容 [CustomSkinLoader](https://github.com/xfl03/MCCustomSkinLoader) 15.x 的通用包和旧版模组标识。若刚安装了该模组，可在外观页点击刷新查看状态。
 
 ![角色外观和棉棉示例皮肤，演示数据](docs/appearance.png)
 

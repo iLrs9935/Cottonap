@@ -350,3 +350,27 @@ def test_reject_packs_without_a_loader(instance, tmp_path):
     with pytest.raises(ValueError, match="未声明模组加载器"):
         market.import_pack(svc.lib, path, Job("pack"))
     assert len(svc.lib.instances) == 1
+
+
+@pytest.mark.parametrize(
+    "mod_id", ["customskinloader", "custom_skin_loader", "customskinloader-bootstrap"]
+)
+@pytest.mark.parametrize("enabled", [True, False])
+def test_csl_id_from_mod_metadata_not_filename(instance, mod_id, enabled):
+    svc, inst = instance
+    name = "renamed.jar" if enabled else "renamed.jar.disabled"
+    with ZipFile(inst.mods / name, "w") as jar:
+        jar.writestr(
+            "fabric.mod.json",
+            json.dumps(
+                {
+                    "schemaVersion": 1,
+                    "id": mod_id,
+                    "name": "Skin Loader",
+                    "version": "15.2",
+                }
+            ),
+        )
+    view = svc.dispatch("appearance", {"key": inst.key})
+    assert view["csl"] == ("enabled" if enabled else "disabled")
+    assert view["ysm"] == "missing"

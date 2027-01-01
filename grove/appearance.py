@@ -136,7 +136,10 @@ def inspect(lib, inst, player):
 
     result = {
         "player": player,
-        "csl": mod({"customskinloader", "custom_skin_loader"}),
+        # The universal 15.x jar advertises the bootstrap ID even on NeoForge.
+        "csl": mod(
+            {"customskinloader", "custom_skin_loader", "customskinloader-bootstrap"}
+        ),
         "ysm": mod({"yes_steve_model", "ysm"}),
         "models": [],
         "flags": {},

@@ -1,6 +1,6 @@
 {
   "name": "cottonap-ui",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "scripts": {
     "test": "node smoke.mjs",
     "build": "node build.mjs"

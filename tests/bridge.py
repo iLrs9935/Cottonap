@@ -167,15 +167,30 @@ with TemporaryDirectory(dir=base) as tmp, ExitStack() as stack:
         svc.cfkeys.write("fake-integration-key")
     if "--features" in sys.argv:
         from types import SimpleNamespace
+
         from PIL import Image
+
         from grove import market
 
-        for mid in ["yes_steve_model", "customskinloader"]:
+        for mid in ["yes_steve_model", "customskinloader-bootstrap"]:
             with ZipFile(initial.mods / (mid + ".jar"), "w") as f:
-                f.writestr(
-                    "META-INF/neoforge.mods.toml",
-                    f'[[mods]]\nmodId="{mid}"\ndisplayName="{mid}"\nversion="1.0"',
-                )
+                if mid == "customskinloader-bootstrap":
+                    f.writestr(
+                        "fabric.mod.json",
+                        json.dumps(
+                            {
+                                "schemaVersion": 1,
+                                "id": mid,
+                                "name": "CustomSkinLoader",
+                                "version": "15.2",
+                            }
+                        ),
+                    )
+                else:
+                    f.writestr(
+                        "META-INF/neoforge.mods.toml",
+                        f'[[mods]]\nmodId="{mid}"\ndisplayName="{mid}"\nversion="1.0"',
+                    )
         (initial.game / "config").mkdir(exist_ok=True)
         (initial.game / "config/yes_steve_model-client.toml").write_text(
             "[general]\nDisableSelfModel = false\nDisableOtherModel = false\nDisableSelfHands = false\nUseCompatibilityRenderer = false\n[extra_player_render]\nDisablePlayerRender = false\n"
