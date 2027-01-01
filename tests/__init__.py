@@ -1,0 +1,1 @@
+"""Cottonap launcher tests."""
