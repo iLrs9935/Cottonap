@@ -221,8 +221,8 @@ const en = {
   新建空白: 'New empty preset',
   '删除预设「': 'Delete preset “',
   '」？模组文件将保留。': '”? Mod files will be kept.',
-  '将它移出所有预设，文件保存在实例的 Grove-Removed 目录，可以手动导回。':
-    'Remove this mod from all presets. The original file can be reimported from Grove-Removed.',
+  '这个模组将从所有预设中移出。原文件保存在实例的 Cottonap-Removed 文件夹，可手动导回。':
+    'This removes the mod from every preset. You can import the original file again from Cottonap-Removed.',
   确认移出: 'Remove',
   '模组 ID': 'Mod ID',
   未识别: 'Unknown',

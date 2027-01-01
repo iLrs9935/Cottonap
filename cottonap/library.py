@@ -528,7 +528,7 @@ class Mods:
                 raise ValueError("请选择一个模组")
             key = files[0]
             old = self.files[key]
-            target = folder(self.inst.game, "Grove-Removed/" + uuid4().hex + "/" + old.name)
+            target = folder(self.inst.game, "Cottonap-Removed/" + uuid4().hex + "/" + old.name)
             target.parent.mkdir(parents=True)
             old.rename(target)
             try:

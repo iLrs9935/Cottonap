@@ -10,14 +10,12 @@ ui/index.html
 *.log
 /*.json
 /*.png
-GroveData/
 *.zip
 *.zip.partial
 
 /tmp*/
 /test-heap-*/
 **/.minecraft/
-**/GroveData/
 *.dpapi
 *.jar
 *.class
@@ -27,22 +25,12 @@ GroveData/
 *.key
 .env
 .env.*
-/ui/block*.png
-/ui/valley.png
-/ui/grove.ico
 
-**/CottonapData/
-**/GlassailData/
+**/*Data/
 **/screenshots/
-/ui/glassail.ico
-/ui/glassail.png
+/ui/*.ico
+/ui/*.png
 **/cache/mcmod/
-/ui/mianmian.png
-/ui/cottonap.ico
-/ui/cottonap.png
-/ui/sail.png
-/ui/cottage.png
-/ui/cat.png
 /ui/sail.webp
 /*-design-check.md
 /SHA256SUMS.txt

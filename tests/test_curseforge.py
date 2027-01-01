@@ -1,10 +1,11 @@
+import hashlib
 import json
 import os
 
 import pytest
 
-from grove import cfpack, curseforge, market
-from grove.service import Cancelled, Job, Service
+from cottonap import cfpack, curseforge, market
+from cottonap.service import Cancelled, Job, Service
 from tests.cf_fixture import FakeAPI, archive, manifest
 
 
@@ -12,7 +13,7 @@ from tests.cf_fixture import FakeAPI, archive, manifest
 def context(tmp_path, monkeypatch):
     fake = FakeAPI()
     monkeypatch.setattr(market, "session", lambda: fake)
-    monkeypatch.setattr("grove.cfkey.environment", lambda: "fake-integration-key")
+    monkeypatch.setattr("cottonap.cfkey.environment", lambda: "fake-integration-key")
     service = Service(tmp_path / "state", tmp_path / "external")
     service.dispatch("create", {"name": "Test", "mc": "1.21.1", "loader": "neoforge"})
     inst = next(iter(service.lib.instances.values()))
@@ -213,7 +214,7 @@ def test_multi_repair_pins_and_deduplicates(context):
 
 
 def test_installed_local_credentials_not_forwarded(monkeypatch):
-    from grove import cfkey
+    from cottonap import cfkey
 
     monkeypatch.setenv("CURSEFORGE_API_KEY", "fake-local-secret")
     monkeypatch.setattr(cfkey, "_inherited", {})
@@ -225,7 +226,7 @@ def test_installed_local_credentials_not_forwarded(monkeypatch):
 def test_no_key_search_dependencies_and_pack(context, monkeypatch):
     s, i, f = context
     f.mirror = True
-    monkeypatch.setattr("grove.cfkey.environment", lambda: "")
+    monkeypatch.setattr("cottonap.cfkey.environment", lambda: "")
     s.curse().validate()
     assert s.state()["curseforge"] == "none"
     for q in ["light", "1", "https://www.curseforge.com/minecraft/mc-mods/lighthouse"]:
@@ -307,3 +308,17 @@ def test_transient_fingerprint_failure_retries(context, monkeypatch):
     monkeypatch.setattr(curseforge.time, "sleep", lambda delay: setattr(f, "status", 200))
     assert s.curse().identify_many(s.lib.mods(i), ["new.jar"])[0]["id"] == 100
     assert [call[1] for call in f.calls] == ["fingerprints/432", "fingerprints/432"]
+
+
+def test_private_environment_is_not_passed_to_game(monkeypatch):
+    from cottonap import cfkey, portable
+
+    monkeypatch.setattr(portable, "_PREVIEWS", (hashlib.sha256(b"preview").hexdigest(),))
+    monkeypatch.setattr(cfkey, "_inherited", {})
+    name = "PREVIEW_CURSEFORGE_API_KEY"
+    monkeypatch.setenv(name, "sample")
+    monkeypatch.setenv("UNRELATED_CURSEFORGE_API_KEY", "other")
+    cfkey.isolate_credentials()
+    assert name not in os.environ
+    assert cfkey._inherited[name] == "sample"
+    assert os.environ["UNRELATED_CURSEFORGE_API_KEY"] == "other"

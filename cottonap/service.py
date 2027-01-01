@@ -479,7 +479,7 @@ class Service:
                         game=inst.game,
                         mods=inst.mods,
                         logs=inst.game / "logs",
-                        archive=inst.game / "Grove-Removed",
+                        archive=inst.game / "Cottonap-Removed",
                     )
                 if inst and a["type"] == "ysm":
                     dirs["ysm"] = appearance.models(inst)

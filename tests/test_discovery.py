@@ -3,22 +3,36 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from grove import market, network, runtime, zh
-from grove.service import Service
-from main import data_root
+from cottonap import market, network, runtime, zh
+from cottonap.service import Service
+from cottonap.portable import data_root, portable_profile
 
 
-def test_legacy_and_clean_data(tmp_path):
+def test_reject_unrelated_profiles(tmp_path):
+    base = tmp_path / "Cottonap"
+    unrelated = tmp_path / "Other" / "OtherData"
+    (unrelated / "presets").mkdir(parents=True)
+    (base / "OtherData" / "instances").mkdir(parents=True)
+    assert portable_profile(base) == (base / "CottonapData", None)
+
+
+def test_legacy_and_clean_data(tmp_path, monkeypatch):
+    from hashlib import sha256
+    from cottonap import portable
+
+    monkeypatch.setattr(portable, "_PREVIEWS", tuple(
+        sha256(n.encode()).hexdigest() for n in ("second", "first")
+    ))
     base = tmp_path / "Cottonap"
     assert data_root(base) == base / "CottonapData"
-    old = tmp_path / "Grove" / "GroveData"
+    old = tmp_path / "First" / "FirstData"
     old.mkdir(parents=True)
     (old / "settings.json").write_text("{}")
-    assert data_root(base) == old
-    previous = tmp_path / "Glassail" / "GlassailData"
+    assert portable_profile(base) == (old, r"Local\FirstLauncherDesktop")
+    previous = tmp_path / "Second" / "SecondData"
     (previous / "presets").mkdir(parents=True)
     assert data_root(base) == previous
-    local = base / "GlassailData"
+    local = base / "SecondData"
     (local / "instances").mkdir(parents=True)
     assert data_root(base) == local
     current = base / "CottonapData"

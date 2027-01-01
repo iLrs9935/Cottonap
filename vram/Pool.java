@@ -1,4 +1,4 @@
-package org.grovelauncher.vram;
+package org.cottonap.vram;
 
 import java.lang.reflect.*;
 import java.util.IdentityHashMap;

@@ -6,18 +6,29 @@ from ctypes import wintypes
 from pathlib import Path
 from uuid import uuid4
 
-VARIABLES = (
-    "COTTONAP_CURSEFORGE_API_KEY",
-    "GLASSAIL_CURSEFORGE_API_KEY",
-    "GROVE_CURSEFORGE_API_KEY",
-    "CURSEFORGE_API_KEY",
-)
+from .portable import preview_index
+
+
+def key_names():
+    yield "COTTONAP_CURSEFORGE_API_KEY"
+    suffix = "_CURSEFORGE_API_KEY"
+    names = {}
+    for name in os.environ.keys() | _inherited.keys():
+        if name.endswith(suffix):
+            index = preview_index(name[:-len(suffix)])
+            if index is not None:
+                names[index] = name
+    for idx in sorted(names):
+        yield names[idx]
+    yield "CURSEFORGE_API_KEY"
+
+
 _inherited = {}
 
 
 def isolate_credentials():
     """Remove settings intended for Cottonap from the environment inherited by the game and its mods."""
-    for name in VARIABLES:
+    for name in tuple(key_names()):
         if name in os.environ:
             _inherited[name] = os.environ.pop(name)
 
@@ -43,7 +54,7 @@ def protect(raw, decrypt=False):
 
 
 def environment():
-    for name in VARIABLES:
+    for name in tuple(key_names()):
         value = os.getenv(name, _inherited.get(name, "")).strip()
         if not value and os.name == "nt":
             import winreg

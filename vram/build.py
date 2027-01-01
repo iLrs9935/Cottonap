@@ -13,7 +13,7 @@ import requests
 SOURCE = Path(__file__).resolve().parent
 BASE = SOURCE.parent
 DEPS = BASE / "build/gpu-deps"
-TARGET = BASE / "build/gpu"
+TARGET = BASE / "build/cottonap-gpu"
 API = {
     "net/neoforged/neoforge/21.1.200/neoforge-21.1.200-universal.jar": "bad2e2d951a275f1063600b432223d3fb5c18345f6bfde204517b51cb25720da",
     "net/neoforged/fancymodloader/loader/4.0.42/loader-4.0.42.jar": "182fcee7ed6e2be4c815bd08d2c766d355c58ab1e227b6ffd84ed26a0f71b6d6",
@@ -42,12 +42,12 @@ def dependency(path, expected):
 def build():
     DEPS.mkdir(parents=True, exist_ok=True)
     cp = os.pathsep.join(dependency(k, v) for k, v in API.items())
-    manifest = "Manifest-Version: 1.0\r\nAutomatic-Module-Name: org.grovelauncher.vram\r\n\r\n"
+    manifest = "Manifest-Version: 1.0\r\nAutomatic-Module-Name: org.cottonap.vram\r\n\r\n"
     neo = """modLoader="javafml"
 loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
-modId="grovevram"
+modId="cottonapvram"
 version="1.0.0"
 displayName="Cottonap VRAM"
 description="Client-side release of idle rendering buffers."
@@ -55,11 +55,11 @@ description="Client-side release of idle rendering buffers."
     fabric = json.dumps(
         {
             "schemaVersion": 1,
-            "id": "grovevram",
+            "id": "cottonapvram",
             "name": "Cottonap VRAM",
             "version": "1.0.0",
             "environment": "client",
-            "entrypoints": {"client": ["org.grovelauncher.vram.FabricClient"]},
+            "entrypoints": {"client": ["org.cottonap.vram.FabricClient"]},
         }
     )
     with TemporaryDirectory(dir=DEPS) as tmp:
@@ -83,7 +83,7 @@ description="Client-side release of idle rendering buffers."
             ("neoforge", "NeoClient", "META-INF/neoforge.mods.toml", neo),
             ("fabric", "FabricClient", "fabric.mod.json", fabric),
         ]:
-            dest = TARGET / kind / "org/grovelauncher/grovevram/1.0.0/grovevram-1.0.0.jar"
+            dest = TARGET / kind / "org/cottonap/cottonapvram/1.0.0/cottonapvram-1.0.0.jar"
             dest.parent.mkdir(parents=True, exist_ok=True)
             with ZipFile(dest, "w") as z:
                 z.writestr(ZipInfo("META-INF/MANIFEST.MF"), manifest)

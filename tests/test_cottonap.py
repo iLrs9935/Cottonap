@@ -9,8 +9,8 @@ from zipfile import ZipFile
 import pytest
 from PIL import Image
 
-from grove import appearance, cfpack, curseforge, market, resources, runtime, updates
-from grove.service import Job, Service
+from cottonap import appearance, cfpack, curseforge, market, resources, runtime, updates
+from cottonap.service import Job, Service
 
 
 @pytest.fixture

@@ -1619,7 +1619,7 @@ function Mods({
               <p className="path">{row.file}</p>
               {modal.type === 'remove' ? (
                 <>
-                  <p>将它移出所有预设，文件保存在实例的 Grove-Removed 目录，可以手动导回。</p>
+                  <p>这个模组将从所有预设中移出。原文件保存在实例的 Cottonap-Removed 文件夹，可手动导回。</p>
                   <footer>
                     <button onClick={close}>取消</button>
                     <button className="danger" onClick={() => change('remove', [row.file])}>

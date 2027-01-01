@@ -4,9 +4,9 @@ from zipfile import ZipFile
 
 import pytest
 
-from grove import market
-from grove.library import Library, folder
-from grove.service import Job, Service
+from cottonap import market
+from cottonap.library import Library, folder
+from cottonap.service import Job, Service
 
 
 def jar(file, mod_id, version="1", deps=None):
@@ -48,7 +48,7 @@ def test_preset_switch_and_persistence(context):
     assert not m().enabled
     m().edit("switch", "默认预设")
     m().edit("remove", files=["foo.jar"])
-    assert len(list((inst.game / "Grove-Removed").rglob("foo.jar"))) == 1
+    assert len(list((inst.game / "Cottonap-Removed").rglob("foo.jar"))) == 1
     m().edit("switch", "第二套")
     assert m().enabled == {"bar.jar"}
 
@@ -87,7 +87,7 @@ def test_toggle_rollback(context, monkeypatch):
     def broken(*args):
         raise PermissionError()
 
-    monkeypatch.setattr("grove.library.save", broken)
+    monkeypatch.setattr("cottonap.library.save", broken)
     with pytest.raises(PermissionError):
         lib.mods(inst).edit("empty", "其他")
     assert (inst.mods / "foo.jar").is_file()

@@ -1,4 +1,4 @@
-package org.grovelauncher.vram;
+package org.cottonap.vram;
 
 import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
@@ -14,7 +14,7 @@ final class Bridge {
     private boolean stopped;
 
     Bridge() {
-        String base = System.getProperty("grove.vram");
+        String base = System.getProperty("cottonap.vram");
         stopped = base == null;
         request = Path.of(base + ".request");
         response = Path.of(base + ".response");

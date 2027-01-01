@@ -9,35 +9,15 @@ from pathlib import Path
 
 import webview
 
-from grove.cfkey import isolate_credentials
-from grove.service import Service
+from cottonap.cfkey import isolate_credentials
+from cottonap.portable import portable_profile
+from cottonap.service import Service
 
 BUNDLE = Path(__file__).resolve().parent
 BASE = (
     Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else BUNDLE
 )
 TEST = "--self-test" in sys.argv
-
-
-def data_root(base):
-    """Share an existing portable profile without copying worlds, credentials or absolute paths."""
-    current = base / "CottonapData"
-    if current.is_dir():
-        return current
-    for legacy in (
-        base / "GlassailData",
-        base / "GroveData",
-        base.parent / "Glassail" / "GlassailData",
-        base.parent / "Glassail" / "GroveData",
-        base.parent / "Grove" / "GroveData",
-    ):
-        if (
-            (legacy / "settings.json").is_file()
-            or (legacy / "instances").is_dir()
-            or (legacy / "presets").is_dir()
-        ):
-            return legacy
-    return current
 
 
 def game_root():
@@ -52,19 +32,22 @@ def game_root():
 def boot():
     isolate_credentials()
     temp = tempfile.TemporaryDirectory(prefix="cottonap-test-") if TEST else None
-    data = Path(temp.name) if temp else data_root(BASE)
+    data, extra_lock = (Path(temp.name), None) if temp else portable_profile(BASE)
     if not TEST:
         kernel = ctypes.windll.kernel32
         kernel.CreateMutexW.restype = ctypes.c_void_p
-        handle = kernel.CreateMutexW(None, False, "Local\\GroveLauncherDesktop")
-        if handle and kernel.GetLastError() == 183:
-            ctypes.windll.user32.MessageBoxW(
-                None,
-                "棉眠或旧版启动器正在运行，请先退出已打开的启动器。",
-                "Cottonap · 棉眠",
-                64,
-            )
-            return
+        for mutex in ("Local\\CottonapLauncherDesktop", extra_lock):
+            if not mutex:
+                continue
+            handle = kernel.CreateMutexW(None, False, mutex)
+            if handle and kernel.GetLastError() == 183:
+                ctypes.windll.user32.MessageBoxW(
+                    None,
+                    "棉眠正在运行，请先退出已打开的启动器。",
+                    "Cottonap · 棉眠",
+                    64,
+                )
+                return
     service = Service(data, game_root(), online_updates=not TEST)
 
     class Bridge:

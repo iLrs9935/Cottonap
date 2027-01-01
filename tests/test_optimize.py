@@ -6,9 +6,9 @@ from zipfile import ZipFile
 
 import pytest
 
-from grove import market, optimize, vram
-from grove import shader_memory as sm
-from grove.service import Job, Service
+from cottonap import market, optimize, vram
+from cottonap import shader_memory as sm
+from cottonap.service import Job, Service
 
 
 def jar(path, key, provided=()):

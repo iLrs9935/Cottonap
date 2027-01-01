@@ -6,8 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from grove import runtime, shader_memory
-from grove.service import Service
+from cottonap import runtime, shader_memory
+from cottonap.service import Service
 
 SOURCE = """
 public final class ShaderHeap {

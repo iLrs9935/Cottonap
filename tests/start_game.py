@@ -7,9 +7,9 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from grove import market, runtime
-from grove.library import Library
-from grove.service import Job
+from cottonap import market, runtime
+from cottonap.library import Library
+from cottonap.service import Job
 
 base = Path(__file__).resolve().parents[1]
 lib = Library(base / ".test-local", base.parent / ".minecraft")

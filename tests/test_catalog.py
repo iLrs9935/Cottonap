@@ -7,8 +7,8 @@ from threading import Event
 import pytest
 import requests
 
-from grove import catalog, catalog_sync, network, zh
-from grove.service import Service
+from cottonap import catalog, catalog_sync, network, zh
+from cottonap.service import Service
 from tests.test_launcher import jar
 
 
@@ -152,7 +152,7 @@ def install_server(monkeypatch, respond):
         )
         return respond(kind, url, headers)
 
-    monkeypatch.setattr("grove.updates.Updater.check", lambda *args: {})
+    monkeypatch.setattr("cottonap.updates.Updater.check", lambda *args: {})
     monkeypatch.setattr(requests, "get", get)
 
 

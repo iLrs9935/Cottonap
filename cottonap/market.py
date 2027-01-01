@@ -431,7 +431,7 @@ def plan(mods, version=None, repair=None, *, roots=None, known_projects=None):
 
 def apply_plan(lib, inst, rows, job, cf_key=None, *, before_commit=None):
     inst.game.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=inst.game, prefix=".grove-") as stage:
+    with TemporaryDirectory(dir=inst.game, prefix=".cottonap-") as stage:
         transfers, jars = [], []
         for row in rows:
             if row["enabled"]:

@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from grove import screenshots
-from grove.service import Service
+from cottonap import screenshots
+from cottonap.service import Service
 
 
 @pytest.fixture

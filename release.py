@@ -5,7 +5,7 @@ import hashlib
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from grove import VERSION
+from cottonap import VERSION
 
 BASE = Path(__file__).resolve().parent
 MANIFEST = [
@@ -13,6 +13,14 @@ MANIFEST = [
     ".gitignore",
     ".gitattributes",
     "README.md",
+    "README.en.md",
+    "docs/guide.md",
+    "docs/guide.en.md",
+    "docs/credits.md",
+    "docs/development.md",
+    "docs/icon.png",
+    "docs/home-en.png",
+    "docs/optimization.png",
     "docs/home.png",
     "docs/appearance.png",
     "build.ps1",
@@ -21,38 +29,39 @@ MANIFEST = [
     "notices.py",
     "requirements.txt",
     "murmurhash2-LICENSE.txt",
-    "grove/__init__.py",
-    "grove/catalog.py",
-    "grove/catalog_sync.py",
+    "cottonap/__init__.py",
+    "cottonap/portable.py",
+    "cottonap/catalog.py",
+    "cottonap/catalog_sync.py",
     "tests/test_catalog.py",
-    "grove/cfkey.py",
-    "grove/cfpack.py",
-    "grove/curseforge.py",
-    "grove/gpu.py",
-    "grove/library.py",
-    "grove/market.py",
-    "grove/optimize.py",
-    "grove/network.py",
-    "grove/zh.py",
+    "cottonap/cfkey.py",
+    "cottonap/cfpack.py",
+    "cottonap/curseforge.py",
+    "cottonap/gpu.py",
+    "cottonap/library.py",
+    "cottonap/market.py",
+    "cottonap/optimize.py",
+    "cottonap/network.py",
+    "cottonap/zh.py",
     "tests/test_discovery.py",
     "tests/test_optimize.py",
     "ui/optimize-smoke.mjs",
     "ui/cottage.webp",
     "ui/cat.webp",
     "ui/scenery.md",
-    "grove/runtime.py",
-    "grove/service.py",
-    "grove/appearance.py",
-    "grove/resources.py",
-    "grove/updates.py",
+    "cottonap/runtime.py",
+    "cottonap/service.py",
+    "cottonap/appearance.py",
+    "cottonap/resources.py",
+    "cottonap/updates.py",
     "ui/locale.js",
     "ui/feature-smoke.mjs",
     "tests/test_cottonap.py",
-    "grove/screenshots.py",
+    "cottonap/screenshots.py",
     "tests/test_screenshots.py",
-    "grove/shader_memory.py",
-    "grove/tuning.py",
-    "grove/vram.py",
+    "cottonap/shader_memory.py",
+    "cottonap/tuning.py",
+    "cottonap/vram.py",
     "ui/app.jsx",
     "ui/art.py",
     "ui/build.mjs",
@@ -113,12 +122,9 @@ def main():
     paths = [p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()]
     for name in paths:
         token = name.lower()
-        if any(
+        if any(part.endswith("data") for part in token.split("/")[:-1]) or any(
             x in token
             for x in (
-                "grovedata",
-                "cottonapdata",
-                "glassaildata",
                 "/screenshots/",
                 "settings.json",
                 "curseforge.dpapi",
@@ -130,9 +136,9 @@ def main():
             )
         ):
             raise ValueError("Unexpected local data in dist")
-        if token.endswith(".jar") and not token.endswith(("/pywebview-android.jar", "/grovevram-1.0.0.jar")):
+        if token.endswith(".jar") and not token.endswith(("/pywebview-android.jar", "/cottonapvram-1.0.0.jar")):
             raise ValueError("Unexpected Java library in dist")
-    if sum(p.endswith("/grovevram-1.0.0.jar") for p in paths) != 2:
+    if sum(p.endswith("/cottonapvram-1.0.0.jar") for p in paths) != 2:
         raise ValueError("Missing graphics components")
     archive("win64", root, "Cottonap", paths)
 

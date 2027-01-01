@@ -1,8 +1,8 @@
 import pytest
 
-from grove import runtime, tuning
-from grove.library import save
-from grove.service import Service
+from cottonap import runtime, tuning
+from cottonap.library import save
+from cottonap.service import Service
 
 
 @pytest.fixture

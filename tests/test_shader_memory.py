@@ -3,9 +3,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from grove import runtime
-from grove import shader_memory as sm
-from grove.service import Job, Service
+from cottonap import runtime
+from cottonap import shader_memory as sm
+from cottonap.service import Job, Service
 
 ON = b"[011\xe6\x9c\x882027 18:46:45.247] [Render thread/INFO] [Iris/]: Using shaderpack: photon_v1.4.zip\n"
 OFF = b"[21:01:01] [Render thread/INFO] [Iris/]: Shaders are disabled because enableShaders is set to false\n"

@@ -1,4 +1,4 @@
-package org.grovelauncher.vram;
+package org.cottonap.vram;
 
 import java.lang.reflect.Proxy;
 import net.fabricmc.api.ClientModInitializer;

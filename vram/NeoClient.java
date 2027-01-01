@@ -1,11 +1,11 @@
-package org.grovelauncher.vram;
+package org.cottonap.vram;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-@Mod(value="grovevram", dist=Dist.CLIENT)
+@Mod(value="cottonapvram", dist=Dist.CLIENT)
 public final class NeoClient {
     public NeoClient() {
         Bridge bridge = new Bridge();

@@ -26,12 +26,15 @@ try {
 } finally {
     Pop-Location
 }
-if ((Test-Path -LiteralPath 'dist\Cottonap\CottonapData') -or (Test-Path -LiteralPath 'dist\Cottonap\GlassailData') -or (Test-Path -LiteralPath 'dist\Cottonap\GroveData')) { throw "Move your playable copy with CottonapData outside dist before rebuilding." }
-& $py -m PyInstaller --noconfirm --clean --windowed --onedir --name Cottonap --contents-directory _cottonap_081 --icon ui\cottonap.ico --add-data "build/gpu;gpu" --add-data "ui/index.html;ui" --add-data "ui/mianmian.png;ui" --add-data "ui/cottonap.ico;ui" --copy-metadata minecraft-launcher-lib --collect-submodules minecraft_launcher_lib --exclude-module tkinter --exclude-module pytest --exclude-module IPython main.py
+if (Get-ChildItem -LiteralPath 'dist\Cottonap' -Filter '*Data' -Directory -Force -ErrorAction SilentlyContinue) { throw "Move your playable copy with CottonapData outside dist before rebuilding." }
+& $py -m PyInstaller --noconfirm --clean --windowed --onedir --name Cottonap --contents-directory _cottonap_081 --icon ui\cottonap.ico --add-data "build/cottonap-gpu;gpu" --add-data "ui/index.html;ui" --add-data "ui/mianmian.png;ui" --add-data "ui/cottonap.ico;ui" --copy-metadata minecraft-launcher-lib --collect-submodules minecraft_launcher_lib --exclude-module tkinter --exclude-module pytest --exclude-module IPython main.py
 if ($LASTEXITCODE) { throw "PyInstaller failed" }
 & $py notices.py
 if ($LASTEXITCODE) { throw "Notices missing" }
-if (Test-Path README.md) {
-    $guide = (Get-Content -LiteralPath 'README.md' -Raw -Encoding utf8).Replace('](docs/', '](https://raw.githubusercontent.com/iLrs9935/Cottonap/main/docs/')
-    Set-Content -LiteralPath 'dist\Cottonap\README.md' -Value $guide -Encoding utf8 -NoNewline
-}
+$repo = 'https://github.com/iLrs9935/Cottonap/blob/main'
+$media = 'https://raw.githubusercontent.com/iLrs9935/Cottonap/main'
+$guide = Get-Content -LiteralPath 'README.md' -Raw -Encoding utf8
+$guide = $guide.Replace('src="docs/', ('src="' + $media + '/docs/')).Replace('href="README.en.md"', ('href="' + $repo + '/README.en.md"'))
+$guide = $guide -replace '\]\(docs/([^)]*\.png)\)', ('](' + $media + '/docs/$1)')
+$guide = $guide.Replace('](docs/', ('](' + $repo + '/docs/'))
+Set-Content -LiteralPath 'dist\Cottonap\README.md' -Value $guide -Encoding utf8 -NoNewline

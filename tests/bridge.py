@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from grove.service import Job, Service
+from cottonap.service import Job, Service
 
 base = Path(__file__).resolve().parents[1]
 with TemporaryDirectory(dir=base) as tmp, ExitStack() as stack:
@@ -62,13 +62,13 @@ with TemporaryDirectory(dir=base) as tmp, ExitStack() as stack:
             "META-INF/neoforge.mods.toml",
             '[[mods]]\nmodId="sample"\ndisplayName="Sample"\nversion="1"',
         )
-    stack.enter_context(patch("grove.cfkey.environment", return_value=""))
+    stack.enter_context(patch("cottonap.cfkey.environment", return_value=""))
     if "--optimize" in sys.argv:
-        from grove import market, optimize
+        from cottonap import market, optimize
 
         stack.enter_context(
             patch(
-                "grove.runtime.releases",
+                "cottonap.runtime.releases",
                 return_value=[{"id": "1.21.1"}, {"id": "1.20.1"}],
             )
         )
@@ -161,16 +161,16 @@ with TemporaryDirectory(dir=base) as tmp, ExitStack() as stack:
 
         fake = FakeAPI()
         stack.enter_context(
-            patch("grove.runtime.releases", return_value=[{"id": "1.21.1"}])
+            patch("cottonap.runtime.releases", return_value=[{"id": "1.21.1"}])
         )
-        stack.enter_context(patch("grove.curseforge.market.session", return_value=fake))
+        stack.enter_context(patch("cottonap.curseforge.market.session", return_value=fake))
         svc.cfkeys.write("fake-integration-key")
     if "--features" in sys.argv:
         from types import SimpleNamespace
 
         from PIL import Image
 
-        from grove import market
+        from cottonap import market
 
         for mid in ["yes_steve_model", "customskinloader-bootstrap"]:
             with ZipFile(initial.mods / (mid + ".jar"), "w") as f:
@@ -205,7 +205,7 @@ with TemporaryDirectory(dir=base) as tmp, ExitStack() as stack:
         )
         stack.enter_context(
             patch(
-                "grove.runtime.releases",
+                "cottonap.runtime.releases",
                 return_value=[
                     {"id": v}
                     for v in [
@@ -252,12 +252,12 @@ with TemporaryDirectory(dir=base) as tmp, ExitStack() as stack:
         ]
         for provider in (
             market,
-            __import__("grove.curseforge", fromlist=["Client"]).Client,
+            __import__("cottonap.curseforge", fromlist=["Client"]).Client,
         ):
             stack.enter_context(patch.object(provider, "search", return_value=hits))
             stack.enter_context(patch.object(provider, "options", return_value=files))
         stack.enter_context(
-            patch("grove.curseforge.Client.categories", return_value=[])
+            patch("cottonap.curseforge.Client.categories", return_value=[])
         )
 
         def fixture_plan(mods, version, repair):
@@ -276,7 +276,7 @@ with TemporaryDirectory(dir=base) as tmp, ExitStack() as stack:
             ]
 
         stack.enter_context(patch.object(market, "plan", side_effect=fixture_plan))
-        stack.enter_context(patch("grove.zh.translate", return_value=None))
+        stack.enter_context(patch("cottonap.zh.translate", return_value=None))
     for line in sys.stdin:
         seq, method, args = json.loads(line)
         if (

@@ -1,4 +1,4 @@
-package org.grovelauncher.vram;
+package org.cottonap.vram;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -45,7 +45,7 @@ public final class GpuProbe {
             for(int id:ids) if(!glIsBuffer(id)) throw new AssertionError("missing test buffer");
             Bridge bridge=new Bridge();
             bridge.frame();
-            Path base=Path.of(System.getProperty("grove.vram"));
+            Path base=Path.of(System.getProperty("cottonap.vram"));
             System.out.println("ready "+Files.readString(Path.of(base+".response")).trim());
             System.out.flush();
             for(int n=0;n<160;n++) {

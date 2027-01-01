@@ -18,10 +18,10 @@ from .shader_memory import Schedule, Signals
 ROOT = (
     Path(sys._MEIPASS) / "gpu"
     if getattr(sys, "frozen", False)
-    else Path(__file__).resolve().parents[1] / "build/gpu"
+    else Path(__file__).resolve().parents[1] / "build/cottonap-gpu"
 )
-MODULE = "org.grovelauncher:grovevram:1.0.0"
-ARTIFACT = "org/grovelauncher/grovevram/1.0.0/grovevram-1.0.0.jar"
+MODULE = "org.cottonap:cottonapvram:1.0.0"
+ARTIFACT = "org/cottonap/cottonapvram/1.0.0/cottonapvram-1.0.0.jar"
 ARENA = "net/caffeinemc/mods/sodium/client/gl/arena/GlBufferArena.class"
 REQUIRED = (b"freeBuffers", b"freeBufferCount", b"getBufferOfSizeAtLeast", b"releaseBufferForReuse")
 
@@ -52,7 +52,7 @@ def integrate(args, inst, base):
     if inst.java < 21 or inst.loader not in ("neoforge", "fabric"):
         return "此加载器或 Java 版本仅支持监测"
     jars = [p for p in inst.files() if p.suffix.lower() == ".jar"]
-    if any("grovevram" in p.name.lower() for p in jars) or any(s.startswith("-Dgrove.vram=") for s in args):
+    if any("cottonapvram" in p.name.lower() for p in jars) or any(s.startswith("-Dcottonap.vram=") for s in args):
         return "已存在显存组件，跳过重复加载"
     primary = [p for p in jars if "sodium" in p.name.lower()]
     if not any(supported(p) for p in primary or jars):
@@ -78,7 +78,7 @@ def integrate(args, inst, base):
         if os.pathsep in str(jar) or any(x.startswith("-Dfabric.addMods=") for x in args):
             return "已自定义 Fabric 附加目录，仅监测"
         args.insert(1, "-Dfabric.addMods=" + str(jar))
-    args.insert(1, "-Dgrove.vram=" + str(base))
+    args.insert(1, "-Dcottonap.vram=" + str(base))
     return ""
 
 

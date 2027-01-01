@@ -2,8 +2,8 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from grove import runtime
-from grove.library import Library
+from cottonap import runtime
+from cottonap.library import Library
 from tests.live import Job
 
 base = Path(__file__).resolve().parents[1]

@@ -4,8 +4,8 @@ from zipfile import ZipFile
 
 import pytest
 
-from grove import gpu, vram
-from grove.service import Job, Service
+from cottonap import gpu, vram
+from cottonap.service import Job, Service
 
 
 def test_adapter_selection_uses_pid_and_luid_not_brand_or_global_load():
@@ -59,7 +59,7 @@ def test_launch_components_are_external_and_optional(tmp_path, component, kind):
     before = inst.files()
     args = ["java", "Main", "--fml.fmlVersion", "4.0.37"]
     assert not vram.integrate(args, inst, tmp_path / "session")
-    assert args[1].startswith("-Dgrove.vram=")
+    assert args[1].startswith("-Dcottonap.vram=")
     if kind == "fabric":
         assert args[2].startswith("-Dfabric.addMods=")
     else:

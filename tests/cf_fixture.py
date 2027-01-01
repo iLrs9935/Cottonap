@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 from murmurhash2 import murmurhash2
 
-from grove.curseforge import BASE, MIRROR
+from cottonap.curseforge import BASE, MIRROR
 
 
 def archive(files):

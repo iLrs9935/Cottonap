@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from grove.gpu import Monitor
+from cottonap.gpu import Monitor
 
 
 def run(libs, sodium, java):
@@ -20,7 +20,7 @@ def run(libs, sodium, java):
             if nested:
                 sodium = root / "sodium.jar"
                 sodium.write_bytes(z.read(nested))
-        dep = next((base / "build/gpu/neoforge").rglob("*.jar"))
+        dep = next((base / "build/cottonap-gpu/neoforge").rglob("*.jar"))
         libraries = [root, dep, sodium, *libs.glob("net/minecraft/client/*/*-srg.jar")]
         for group in (
             "org/lwjgl/lwjgl",
@@ -52,7 +52,7 @@ def run(libs, sodium, java):
         )
         marker = root / "probe"
         with subprocess.Popen(
-            [java, f"-Dgrove.vram={marker}", "-cp", cp, "org.grovelauncher.vram.GpuProbe"],
+            [java, f"-Dcottonap.vram={marker}", "-cp", cp, "org.cottonap.vram.GpuProbe"],
             cwd=tmp,
             stdout=subprocess.PIPE,
             text=True,

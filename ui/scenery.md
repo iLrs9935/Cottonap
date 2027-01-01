@@ -1,17 +1,9 @@
-# 棉眠的湖边小屋
+# 棉眠的湖边小屋 · Cottonap artwork
 
-0.7.0 的主图和侧栏插画均用内置 imagegen 生成。生成文件是 cottage.png 和 cat.png，打包时使用本地 WebP 文件。棉棉的睡脸图标和游戏实例方块由 art.py 绘制。
+主页和自动优化页共用[湖边小屋](cottage.webp)。[打盹的橘猫](cat.webp)住在侧栏里。两幅插画均由 AI 生成，随应用保存在本地，离线也能显示。
 
-0.8.0 的棉棉皮肤由 art.py 绘制成 64 × 64 的 Java 版皮肤贴图，构建时生成 mianmian.png。预览支持正面和背面。
+[art.py](art.py) 绘制棉棉的睡脸图标、游戏实例方块和 64 × 64 的 Java 版示例皮肤。
 
-## 首页和自动优化页
+The lakeside cottage and the sleeping tabby are AI-generated illustrations bundled with Cottonap. The build draws the app icon, instance icons and sample skin locally.
 
-使用 cottage.webp。生成提示词如下。
-
-Create a new original richly detailed, panoramic cozy voxel-world landscape painting for the banner of a desktop game launcher, in a VERY WIDE horizontal 3:1 composition. The emotion is the walk home on a slow warm afternoon, like a second home. Think inviting cottagecore, soft hand-painted gouache storybook textures blended with charming block-built voxel geometry. A little lived-in butter-cream plaster cottage made with timber beams and a chunky terracotta-orange stair-block roof, dormer and little stone chimney with a wisp of steam. Glowing honey windows with gingham curtains, porch lamp, flower pots, daisies, pumpkins, a small wooden fence, a gnarled old leafy apple tree shading the eaves. A wooden path leading to a small dock. A tiny ginger cat with white paws resting in a patch of sunshine on the dock. One tiny wooden sailboat with a single triangular vanilla sail moored near home in a shallow pale sage-green lake. Quiet golden reflections and a few lily pads. A couple of pale warm clouds, rolling terraced hills and faint olive block-shaped forest far away. Foliage has clear cubic clusters, chunky painterly edges and dappled sunlight. Horizontal full bleed. Make the house the clear main focal point, medium view 3/4 perspective, centered at x=76% of image width. The complete roof and bottom of the house, boat and dock must fit in the middle 58% vertically as the top and bottom may be cropped. Sailboat at x=55%. The LEFT 42% must be very quiet and LIGHT, only hazy warm vanilla sky, pale open water and misty far hills, no foreground objects there, to leave space for adding dark typography later. On RIGHT edge frame with apple tree branches, soft green grass, cream and apricot wildflowers. Late spring soft light, sunlight filtered through leaves. Main color scheme warm milk, vanilla, mossy sage green, peachy orange, caramel. Keep the bright areas creamy ivory. Avoid blue or cyan skies or water, no dark night colors. Luminous soft shadows and natural pastel richness, elegant, premium boutique indie life simulation game key art, no harsh black outline. No people, no monsters, no copyrighted characters, no lettering or writing, no UI, no borders, no watermark. Render the image itself, not a screenshot.
-
-## 侧栏的橘猫
-
-使用保留透明通道的 cat.webp。生成提示词如下。
-
-A single premium small cozy illustration to decorate the lower sidebar of a cottage-themed game launcher. A VERY cute little sleeping ginger-and-cream tabby cat, curled up neatly with head resting on its two white paws, closed happy eyes, big soft ears, and a striped tail wrapped around, in the warm sunlight on a small folded sage green gingham cushion. On the left, beside the cat a very small terracotta flower pot with exactly three white daisies, warm golden centers and soft sage green leaves. The cat is the main character and takes up 70% width, it faces the viewer slightly left. The style is handcrafted detailed watercolor and gouache storybook art with subtly blocky, pixel-stepped shapes and soft brush textures, as if the cat has come out of a charming voxel game. Simple shapes and a warm thin cinnamon brown hand-inked contour with deliberate soft color. Warm buttery highlights, apricot ginger fur, creamy white chest, nut brown line art, warm muted colors. Horizontal composition, crop closely to illustration without cutting off anything, 2:1 aspect. One isolated decorative vignette with a soft ground shadow, alpha transparency all around. Optimized for use at small 155 pixel width. No white sticker border. No room, no scene, no symbols, no typography, no letters, no watermark, no speech bubble, no box, no frames, no backdrop.
+[致谢与资源来源 · Credits](../docs/credits.md)
